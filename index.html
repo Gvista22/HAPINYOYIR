@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170f29">
+<title>Happy New Year, My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #50274f, #21142f 55%, #090714);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* FIREWORKS BACKGROUND */
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* MAIN CONTAINER */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 68px);
+    color: #ffe1b5;
+    text-shadow: 0 0 25px #ff9fcb;
+}
+
+header p {
+    color: #eac8dd;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 10px;
+}
+
+/* BUTTONS */
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+button {
+    background: rgba(255,255,255,0.09);
+    color: white;
+    border: 1px solid #d9ae9c;
+    border-radius: 30px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #dba5bd;
+    color: #241326;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ffb8d5;
+}
+
+/* MAIN LAYOUT */
+.main-layout {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) minmax(150px, 220px);
+    align-items: center;
+    gap: 25px;
+}
+
+/* PHOTO GALLERY */
+.photo-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.photo-card {
+    padding: 7px;
+    background: linear-gradient(135deg, #ffe0b1, #d58db6, #8b6baf);
+    border-radius: 15px;
+    box-shadow: 0 12px 35px #0008;
+    transform: rotate(-3deg);
+    transition: .4s;
+    animation: float 5s ease-in-out infinite;
+}
+
+.photo-column .photo-card:nth-child(even) {
+    transform: rotate(3deg);
+    animation-delay: 1s;
+}
+
+.photo-card:hover {
+    transform: scale(1.06) rotate(0deg);
+    z-index: 3;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+/* LETTER */
+.letter {
+    background: rgba(29, 19, 45, .88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid #e8b8c9;
+    border-radius: 22px;
+    padding: clamp(22px, 4vw, 42px);
+    box-shadow: 0 0 45px #e7a5c522, 0 20px 60px #0007;
+}
+
+.letter-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ffffff25;
+    margin-bottom: 25px;
+}
+
+.letter-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #ffdbad;
+    margin: 10px 0;
+}
+
+.letter-header span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #e7b9d2;
+}
+
+#letterContent {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.85;
+    color: #fff2e9;
+}
+
+#letterContent p {
+    margin-bottom: 18px;
+}
+
+#letterContent p:first-child {
+    color: #ffd7a7;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+#letterContent strong {
+    color: #ffd9a9;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 25px;
+    color: #ffb8d4;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #d8b6cd;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SPARKLING CURSOR */
+.spark {
+    position: fixed;
+    z-index: 10;
+    pointer-events: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe7a9;
+    box-shadow: 0 0 12px 4px #ff9dc9;
+    animation: sparkle .7s forwards;
+}
+
+@keyframes sparkle {
+    to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 850px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .letter {
+        grid-row: 1;
+    }
+
+    .photo-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .photo-column.left {
+        grid-row: 2;
+    }
+
+    .photo-column.right {
+        grid-row: 3;
+    }
+
+    .photo-card img {
+        height: 190px;
+    }
+}
+
+@media(max-width: 450px) {
+    .container {
+        padding: 30px 14px;
+    }
+
+    .photo-card img {
+        height: 145px;
+    }
+
+    #letterContent {
+        font-size: 17px;
+    }
+
+    button {
+        padding: 10px 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .photo-card {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<header>
+    <h1>Happy New Year ✨</h1>
+</header>
+
+<!-- BUTTONS -->
+<div class="controls">
+    <button onclick="switchLanguage()">🌐 Switch Language</button>
+</div>
+
+<div class="main-layout">
+
+    <!-- LEFT PHOTOS -->
+    <div class="photo-column left">
+
+        <div class="photo-card">
+            <img src="1.jpg" alt="">
+        </div>
+
+        <div class="photo-card">
+            <img src="2.jpg" alt="">
+        </div>
+
+    </div>
+
+    <!-- LETTER -->
+    <div class="letter">
+
+        <div class="letter-header">
+            <span id="languageName">ENGLISH</span>
+            <h2>To My Love ❤️</h2>
+            <span>2027 NEW YEAR</span>
+        </div>
+
+        <div id="letterContent"></div>
+
+        <div class="signature">
+            Forever yours, ❤️
+        </div>
+
+    </div>
+
+    <!-- RIGHT PHOTOS -->
+    <div class="photo-column right">
+
+        <div class="photo-card">
+            <img src="3.jpg" alt="">
+        </div>
+
+        <div class="photo-card">
+            <img src="4.jpg" alt="">
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    Made with love, just for you. ❤️<br>
+    May we create more beautiful memories together.
+</footer>
+
+</div>
+
+<script>
+
+/* LETTER CONTENT */
+
+const letters = {
+
+english: {
+    name: "ENGLISH",
+    paragraphs: [
+
+`Happy New Year, love! ❤️`,
+
+`As we welcome another year, I just want to take a moment to remind you how grateful I am to have you in my life. Thank you for being part of my days, for making me smile, for bringing happiness into my life, and for being someone I can share both my good and difficult days with.`,
+
+`This past year may not have been perfect. We've had misunderstandings, difficult days, and moments when things weren't always easy. But despite everything, I'm still thankful because I got to experience another year with you. Every moment, whether good or bad, has taught me something about patience, growth, and loving someone better.`,
+
+`For this new year, I hope we continue growing together. I hope we become better individuals while still choosing to support each other. I want to create more memories with you, laugh with you, celebrate our little victories, and be there whenever life gets heavy. I can't promise that every day will be perfect, but I can promise that I'll keep trying to love you better, listen to you, and make you feel appreciated.`,
+
+`I hope this year brings you and your family happiness, good health, peace of mind, success, and countless blessings. May you achieve your goals, overcome every challenge, and receive all the good things you deserve. I hope life gives you more reasons to smile, beautiful opportunities, and unforgettable experiences. Always remember that you are capable of achieving great things, and I'll always be here to support and cheer for you.`,
+
+`I also hope that this year will be filled with more love, patience, understanding, and unforgettable memories for us. Whatever challenges come our way, I hope we continue choosing each other and facing them together.`,
+
+`Thank you for being you, love. I'm excited for another year of sharing life with you, making memories, and discovering what the future has in store for us.`,
+
+`Happy New Year, my love! May this year be another beautiful chapter in our story. I love you always. ❤️`
+
+]
+},
+
+hiligaynon: {
+    name: " HILIGAYNON ",
+    paragraphs: [
+
+`Happy New Year, love! ❤️`,
+
+`Sa pagsug-alobong naton sang bag-o nga tuig, gusto ko lang ipabalo sa imo kung daw ano ako ka thankful nga ara ka sa kabuhi ko. Salamat kay nangin parte ka sang adlaw-adlaw ko, sa paghatag sang kalipay sa akon, sa pagpakatawa sa akon, kag sa tanan nga mga moments nga aton na-share upod ang isa kag isa.`,
+
+`Basi indi man perpekto ang nagligad nga tuig para sa aton. May mga times nga naga-misunderstanding kita, may mga adlaw nga indi kita okay, kag may mga sitwasyon nga indi naton dayon nahibaluan kung paano atubangon. Pero bisan amo na, thankful gihapon ako kay naagyan naton ini nga mga butang nga magkaupod. Madamo ako sang natun-an parte sa pagpailub, paghatag sang respeto, kag paghigugma sang mas maayo.`,
+
+`Sa sini nga bag-o nga tuig, kabay pa nga mas mag-grow pa kita bilang mga tawo kag bilang mag-partner. Gusto ko pa maghimo sang madamo nga memories upod sa imo, magkadlaw kita, mag-enjoy, mag-celebrate sang aton mga achievements, kag mag-upod sa isa kag isa bisan sa mga times nga mabudlay ang tanan. Indi ko man mapromisa nga permi perpekto ang tanan, pero panikasugan ko nga higugmaon ka sing mas maayo, pamatian ka, kag ipabatyag sa imo nga palangga kag importante ka.`,
+
+`Kabay pa nga ini nga tuig magdala sa imo kag sa imo pamilya sang madamo nga kalipay, maayo nga lawas, kalinong sang hunahuna, success, kag madamo pa nga blessings. Kabay pa nga makab-ot mo ang tanan mo nga handum kag goals sa kabuhi. Deserve mo ang tanan nga maayo nga butang, kag ari lang ako permi para magsuporta, mag-cheer, kag magpabugal sa imo sa tanan mo nga mga na-achieve.`,
+
+`Kabay man nga mas madamo pa ang aton matahum nga memories sini nga tuig. Bisan ano pa ang mga pagsulay nga magaabot, kabay pa nga pili-on naton gihapon ang isa kag isa kag atubangon naton ini nga magkaupod.`,
+
+`Salamat gid sa pagiging ikaw, love. Excited ako sa madamo pa nga tuig nga aton pagadunganon, sa mga memories nga himuon pa naton, kag sa mga butang nga nagaabot pa sa aton palaabuton.`,
+
+`Happy New Year, palangga ko! Kabay pa nga mangin isa naman ini ka matahum nga chapter sang aton istorya. Palangga ta ka gid, permi. ❤️`
+
+]
+}
+
+};
+
+let currentLanguage = "english";
+
+function renderLetter() {
+
+    const content = document.getElementById("letterContent");
+    content.replaceChildren();
+
+    const selected = letters[currentLanguage];
+
+    document.getElementById("languageName").textContent =
+        selected.name;
+
+    selected.paragraphs.forEach((paragraph, index) => {
+
+        const p = document.createElement("p");
+
+        if(index === selected.paragraphs.length - 1) {
+            const strong = document.createElement("strong");
+            strong.textContent = paragraph;
+            p.appendChild(strong);
+        } else {
+            p.textContent = paragraph;
+        }
+
+        content.appendChild(p);
+
+    });
+
+}
+
+function switchLanguage() {
+
+    currentLanguage =
+        currentLanguage === "english"
+        ? "hiligaynon"
+        : "english";
+
+    renderLetter();
+
+}
+
+renderLetter();
+
+
+/* SPARKLING CURSOR AND TOUCH */
+
+let lastSpark = 0;
+
+function createSpark(x, y) {
+
+    if(performance.now() - lastSpark < 35) return;
+    lastSpark = performance.now();
+
+    for(let i = 0; i < 4; i++) {
+
+        const spark = document.createElement("div");
+        spark.className = "spark";
+
+        spark.style.left = x + "px";
+        spark.style.top = y + "px";
+
+        spark.style.setProperty(
+            "--x",
+            (Math.random() * 60 - 30) + "px"
+        );
+
+        spark.style.setProperty(
+            "--y",
+            (Math.random() * 60 - 30) + "px"
+        );
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 700);
+
+    }
+
+}
+
+window.addEventListener("pointermove", e => {
+    if(e.pointerType === "mouse" || e.pointerType === "pen") {
+        createSpark(e.clientX, e.clientY);
+    }
+});
+
+window.addEventListener("touchmove", e => {
+    const touch = e.touches[0];
+    if(touch) createSpark(touch.clientX, touch.clientY);
+}, {passive: true});
+
+
+/* FIREWORKS ANIMATION */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width, height;
+
+function resizeCanvas() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function fireworkBurst(x, y) {
+
+    x = x ?? Math.random() * width;
+    y = y ?? Math.random() * height * 0.55;
+
+    const colors = [
+        "#ffd700",
+        "#ff69b4",
+        "#ffffff",
+        "#00ffff",
+        "#ff6347",
+        "#b388ff"
+    ];
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    const count = window.innerWidth < 600 ? 45 : 75;
+
+    for(let i = 0; i < count; i++) {
+
+        const angle = Math.PI * 2 * i / count;
+        const speed = Math.random() * 4 + 1.5;
+
+        particles.push({
+
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.008,
+            size: Math.random() * 2.5 + 1,
+            color
+
+        });
+
+    }
+
+}
+
+let lastFirework = 0;
+
+function animateFireworks() {
+
+    ctx.clearRect(0, 0, width, height);
+
+    if(performance.now() - lastFirework > 1100) {
+
+        fireworkBurst(
+            Math.random() * width,
+            Math.random() * height * 0.55
+        );
+
+        lastFirework = performance.now();
+
+    }
+
+    particles = particles.filter(p => p.alpha > 0);
+
+    particles.forEach(p => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.vy += 0.025;
+
+        p.alpha -= p.decay;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+animateFireworks();
+
+/* CLICK AND TAP FIREWORKS */
+
+window.addEventListener("pointerdown", e => {
+
+    if(e.target.closest("button")) return;
+
+    if(e.pointerType === "mouse" || e.pointerType === "pen") {
+        fireworkBurst(e.clientX, e.clientY);
+    }
+
+});
+
+window.addEventListener("touchstart", e => {
+
+    const touch = e.changedTouches[0];
+
+    if(touch) {
+        fireworkBurst(touch.clientX, touch.clientY);
+    }
+
+}, {passive: true});
+
+</script>
+
+</body>
+</html>
